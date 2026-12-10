@@ -10,6 +10,7 @@
 | Editorial page personalities | Home documentary, About editorial, Messages atmospheric Vault, Partnership mandate, Foundation School beginning; summits have distinct visual systems. | Implemented with replaceable studies; review with real media. |
 | Text-based `PRM` brand treatment | No official logo file supplied; avoids inventing an identity mark. | Provisional. |
 | Self-hosted Manrope/Newsreader with system fallback | The reference audit exposed insufficient serif presence and unstable system-font rendering. Local open-source font packages make expressive roman/italic composition consistent without a third-party font request. | Provisional identity pairing; review with PRM. |
+| 1200 px centered desktop content and fixed 86 px major display | The supplied 1903 × 909 screenshot places the content near a 1200 px line and shows an 86 px hero. `app/proportions.css` uses one `--display-major` token for major Home, Vault and supporting-page headlines; the gutter contracts on smaller laptops before content width scales. | Implemented and browser-measured from 320 to 2200 px. Full-bleed media remains full width. See `PROPORTIONS_AUDIT.md`. |
 | Five abstract material studies and folder geometry | Gives image-led, reviewable composition without fabricating ministry people, places, events or official series art. Every study remains labelled. | Provisional; replace with approved ministry assets. |
 | Distinct editorial section compositions | The seven supplied screenshots showed large type, asymmetric text, generous image planes, thin rules and varied rhythm. Home identity, teaching, pathways, stories and mandate now each use a different grid or visual plane. | Implemented as a creative refinement, using PRD copy and official color anchors. |
 | CSS-first transitions, client state only for controls | Keeps movement smooth with a small dependency footprint and reduced-motion fallback. | Implemented. Real-media performance still to test. |
@@ -21,7 +22,7 @@
 | No active personal-data forms | Fields, privacy terms, recipient, secure storage and intake policy are unapproved. A fake success would mislead visitors. | Closed/unavailable states implemented. Secure backend is a production blocker. |
 | Verified links only | PRD has no confirmed map pin, contact, Telegram or media URLs. | Actions hidden until verified. |
 | Global `noindex, nofollow` | Development content and placeholder imagery should not be indexed. | Implemented. Remove only after launch review and canonical/metadata setup. |
-| Preview deployment still unconnected | The latest refinement request asks for an updated preview, but this workspace has no Git remote, Vercel project link or public URL. | Local production preview verified; remote deployment requires account/repository connection. No credentials are stored in the site. |
+| Preview deployment still unconnected | GitHub `origin` points to `Curegis-0528/PRM`; no Vercel project link or public preview URL is established. | Local production preview verified. The latest proportion correction is local. No credentials are stored in the site. |
 
 ## Known departures and review questions
 

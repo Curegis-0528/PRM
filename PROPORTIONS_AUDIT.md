@@ -1,30 +1,38 @@
-# PRM typography, spacing and layout audit
+# PRM global proportion audit
 
-**10 December 2026.** The pre-change state is preserved in Git commit `f53eb45` (`Baseline before global typography and spacing refinement`). The PRD remains the content and functional source of truth. This audit records the visual scale change requested for laptop-first review.
+**10 December 2026.** `PRM_Website_PRD_v1.0.md` remains the content and functional source of truth. The first typography and spacing pass was preserved as Git commit `f8d67a4` before this second, screenshot-led correction. The earlier unrefined state is preserved as `f53eb45`.
 
-## Reference and decisions
+## Screenshot benchmark and design standard
 
-The existing Home “Explore the Message Vault” feature title was measured in the production render before changes: 66.56 px at 1280, 71.05 px at 1366, 74.88 px at 1440, 79.87 px at 1536 and 86 px at 1920. Its original `clamp(58px, 5.2vw, 86px)` is retained as the desktop display ceiling. At 1366 the previous hero was 132.54 px and several supporting headings exceeded 160 px.
+The supplied 1903 × 909 screenshot shows a centered content line of approximately 1200 px, beginning around x=350 and ending around x=1550. The image can bleed edge to edge. The hero headline is 86 px in the production render at this width. Its weight, Newsreader face, two-line break and selective italic are retained. The screenshot's apparent margin differs slightly from CSS measurements because the browser scrollbar reduces the usable layout width by 15 px.
 
-`app/proportions.css`, imported after the editorial layer, now defines the shared proportion tokens. Content is capped at 1200 px while full-bleed visual planes remain full width. The page gutter is `clamp(20px, 5.2vw, 72px)`. The display ceiling is `clamp(58px, 5.2vw, 86px)` on desktop, then 58 px at tablet and 50 px at phone sizes. Section headings use a lower `clamp(48px, 4.65vw, 72px)` tier. The existing Manrope/Newsreader pairing, capitalization, italic emphasis, brand colors and copy remain intact.
+`app/proportions.css` now owns the final responsive system: `--content-max: 1200px`, `--page-gutter: clamp(20px, 3vw, 72px)` and one `--display-major: 86px` on desktop. The smaller 3vw gutter lets a 1280 px laptop retain more content width before the content itself scales down. Once 1200 px fits, the content width and typography stay fixed and the outside margins grow. Backgrounds and image planes remain full bleed where intended. The header, hero, page sections, Vault and footer share the same `.page-shell` geometry.
 
-Home “01 / Who We Are” is positioned immediately above its headline in the same grid column. Editorial labels are 11 px on desktop/tablet and 9 px on phones, matching the hero eyebrow at those sizes. Section padding, component minimum heights, image planes, Vault folders, CTA gaps and folder lift distances were rebalanced against the new type scale. The distinct page compositions were retained.
+The hero, major Home headings, Message Vault feature, major page openings and editorial section headings all consume `--display-major`; smaller folder, card and supporting headings keep their own hierarchy. Tablet uses `clamp(50px, 7.2vw, 62px)` and phone uses `clamp(39px, 11vw, 50px)` for the same major tier. Major line height is approximately .97 and letter spacing approximately -.063em. The Manrope/Newsreader pairing, case, italic treatments, brand colors and copy were preserved.
 
-## Rendered verification
+The “01 / Who We Are” label sits directly above its headline. Equivalent editorial labels are 11 px on desktop/tablet and 9 px on phones, matching the hero eyebrow. Section padding, image planes, feature panel, folders, CTAs, navigation, footer and archive lift distances were reduced or proportioned in the first pass. The second pass widened the Vault feature copy column to support its 86 px headline. A legacy 320 px body minimum was removed; the Revival timeline years were adjusted for narrow phones.
 
-| Viewport | Vault title | Hero title | Who We Are title | Document overflow |
+## Measured rendered geometry
+
+Measurements below use CSS pixels in the local production browser. The content left edge is the hero's aligned copy edge; its width caps at 1200 px. Scrollbars account for the approximately 7–8 px difference from the physical-viewport margin targets in the brief.
+
+| Viewport | Content left | Inner width | Hero / Vault / major heading | Horizontal overflow |
 |---|---:|---:|---:|---|
-| 1280 × 800 | 66.56 px | 66.56 px | 59.52 px | None |
-| 1366 × 768 | 71.05 px | 71.05 px | 63.54 px | None |
-| 1440 × 900 | 74.88 px | 74.88 px | 66.96 px | None |
-| 1536 × 864 | 79.87 px | 79.87 px | 71.42 px | None |
-| 1920 × 1080 | 86 px | 86 px | 72 px | None |
-| 768 × 1024 | 58 px | 53.76 px | 47.62 px | None |
-| 390 × 844 | 43 px | 43 px | 39.04 px | None |
-| 320 × 700 | 43 px | 43 px | 39 px | None |
+| 1280 × 800 | 38.4 px | 1188.2 px | 86 px | None |
+| 1366 × 768 | 75.6 px | 1200 px | 86 px | None |
+| 1440 × 900 | 112.4 px | 1200 px | 86 px | None |
+| 1536 × 864 | 160.4 px | 1200 px | 86 px | None |
+| 1903 × 909 | 344 px | 1200 px | 86 px | None |
+| 1920 × 1080 | 352.4 px | 1200 px | 86 px | None |
+| 2200 × 1100 | 492.4 px | 1200 px | 86 px | None |
+| 768 × 1024 | 23 px | fluid | 55.3 px | None |
+| 390 × 844 | 20 px | fluid | 42.9 px | None |
+| 320 × 700 | 20 px | fluid | 39 px | None after body/timeline correction |
 
-At 1366, the Home About section fell from approximately 1783 px to 1120 px; Messages from 1780 px to 1251 px; Find Your Place from 1571 px to 1017 px; Stories from 1469 px to 966 px. The hero and meeting strip together occupy approximately 773 px at this viewport. These are browser layout measurements, not performance metrics.
+The Home identity section was approximately 1783 px high in the initial baseline and approximately 1120 px at 1366 after the first pass. The Messages, participation and Stories sections each lost several hundred pixels of unnecessary height while keeping different editorial rhythms. The supplied screenshot and live 1903 px render were compared visually; the headline, content line, hero depth, image treatment and meeting strip align closely.
 
-Rendered screenshots were inspected for Home and the supporting routes, including About, Messages, Partnership, Foundation School, all three event routes, Publications and a series detail. The 1366 px major headings on these routes all stayed at or below the 71.05 px reference. The same routes were checked at 390 and 320 px without document-level horizontal overflow. The mobile menu opened and closed; Vault search filtered eight collections to the one matching “prayer.”
+## Verification and limits
 
-`npm run typecheck`, `npm run test` (13/13) and `npm run build` passed. This refinement changes presentation only; it does not add a CMS, official imagery or live registration. Final photography, cross-browser testing, real-device accessibility and throttled-network metrics remain for the later release audit.
+Production renders were inspected at all table sizes. Home, About, Messages, Partnership, Foundation School, all three event routes, Publications and a collection detail were checked at desktop and phone sizes. At 1280 and 1920 every major `h1`/`h2` was 86 px, except the intentionally subordinate 36 px “currently teaching” card heading. At 390 the major tier was 42.9 px; at 320 it was 39 px. The Home Vault feature matched the hero at each viewport. The mobile menu and Vault search were also exercised; “prayer” returned one matching collection.
+
+`npm run typecheck`, 13 automated tests and the production build passed. The checks cover the local prototype with replaceable media. Real imagery, screen-reader/device testing, cross-browser inspection, throttled-network metrics, CMS and registration services remain separate release work. This pass changes layout and presentation only.

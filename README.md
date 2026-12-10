@@ -1,6 +1,6 @@
 # PRM website
 
-Local website prototype for Pillars of Righteousness Ministries, now with a reference-led editorial refinement. The primary product source is [`PRM_Website_PRD_v1.0.md`](PRM_Website_PRD_v1.0.md). This build is intentionally `noindex` and uses labelled, replaceable abstract image studies and accurate content gaps where official material is unavailable.
+Local website prototype for Pillars of Righteousness Ministries, with a reference-led editorial design and a 1200 px centered desktop content system. The primary product source is [`PRM_Website_PRD_v1.0.md`](PRM_Website_PRD_v1.0.md). This build is intentionally `noindex` and uses labelled, replaceable abstract image studies and accurate content gaps where official material is unavailable.
 
 ## Run and verify
 
@@ -19,6 +19,7 @@ Open `http://localhost:3000` for development. `npm run start` serves the product
 ## Architecture
 
 - `app/`: Next.js App Router pages, route metadata, global design system and responsive compositions.
+- `app/proportions.css`: final responsive scale and spacing layer; use its `--content-max`, `--page-gutter` and `--display-major` tokens for future presentation work. See [`PROPORTIONS_AUDIT.md`](PROPORTIONS_AUDIT.md) for the screenshot benchmark and measured viewports.
 - `components/`: navigation, hero, meeting strip, Vault folders/search, editorial interactions, event states and shared footer.
 - `content/site.ts`: official statements, supplied venue/schedule and replaceable hero scene records.
 - `content/fixtures.ts`: approved public fixture records and explicit unavailable integration settings. Keep draft/private content out of this file once a CMS is connected.
@@ -37,6 +38,6 @@ The eight supplied collection names are represented in `content/fixtures.ts`. In
 
 Foundation School, partnership and event registration display closed/unavailable states. No form sends or stores personal data. Verified map, phone, email, Telegram and approved resource URLs are empty, so their actions are hidden. Live collection needs approved fields and privacy terms, server validation, private storage, access control, rate limiting and a real persisted-success response. The production CMS and form provider have not been selected.
 
-The latest refinement request asks for an updated public preview, but this workspace has no Git remote, Vercel project link or public URL. The local preview remains available at `http://localhost:3000` while the server runs. [`DEPLOYMENT_PREVIEW.md`](DEPLOYMENT_PREVIEW.md) describes the separate preview setup; it is preparation, not a completed deployment.
+The repository is connected to [Curegis-0528/PRM](https://github.com/Curegis-0528/PRM). A Vercel project link and public preview URL have not been established. The current proportion changes are local until explicitly pushed. The local preview remains available at `http://localhost:3000` while the server runs. [`DEPLOYMENT_PREVIEW.md`](DEPLOYMENT_PREVIEW.md) records the separate preview plan and current status.
 
 See [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md), [`DECISION_LOG.md`](DECISION_LOG.md) and [`REVIEW_REPORT.md`](REVIEW_REPORT.md) for scope, decisions, testing and outstanding work.

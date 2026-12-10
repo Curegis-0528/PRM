@@ -3,7 +3,13 @@
 **Date:** 10 December 2026
 
 **Source of truth:** `PRM_Website_PRD_v1.0.md` v1.0
-**Status:** Full local prototype and comprehensive creative refinement ready for Curegis/PRM review. Not a production launch. The latest request asks for an updated preview, but no Git remote or linked Vercel project exists; there is no public preview URL. Local production preview: `http://localhost:3000` while the server is running.
+**Status:** Full local prototype, creative refinement and screenshot-led global proportion correction ready for Curegis/PRM review. Not a production launch. GitHub `origin` is connected, but no Vercel project or public preview URL has been established. Local production preview: `http://localhost:3000` while the server is running. The current correction remains local until pushed.
+
+## Latest visual correction — 10 December 2026
+
+The implementation immediately before this pass was preserved as Git commit `f8d67a4`. The supplied 1903 × 909 screenshot established an approximately 1200 px centered inner line and an 86 px hero headline. The live render now uses a 1200 px maximum inner width, a responsive `clamp(20px, 3vw, 72px)` gutter, and one `--display-major: 86px` desktop token across the hero, Home sections, Message Vault feature and supporting-page headlines. At 1903 px, the measured left content edge is 344 px after the browser's 15 px scrollbar; at 1280 it contracts to 38.4 px before the content width begins to shrink. Major typography stops growing on wider desktops. Tablet and phone use smaller responsive values from the same token.
+
+The Home “Who We Are” label and headline now form one composition. Section heights, image planes, Vault feature and folders, navigation, footer and control spacing were recalibrated without changing copy, brand, media strategy or functionality. A legacy 320 px body minimum and narrow Revival timeline overflow were corrected. Desktop render inspection covered 1280, 1366, 1440, 1536, 1903, 1920 and 2200 px, plus 768, 390 and 320 px. At 1280 and 1920, all major Home and supporting-page headings measured 86 px; the Vault feature matched the hero. The first pass and final geometry are documented in `PROPORTIONS_AUDIT.md`.
 
 ## 1. Work completed
 
@@ -35,14 +41,14 @@ The PRD was read and left unchanged. The initial checkpoint files were expanded,
 | Group | Files |
 |---|---|
 | Application/configuration | `package.json`, `package-lock.json`, `next.config.ts`, `next-env.d.ts`, `tsconfig.json`, `.gitignore`, `vercel.json` (pre-existing preview preparation, unused for this local stage) |
-| Shared app and Home | `app/layout.tsx`, `app/robots.ts`, `app/globals.css`, `app/sections.css`, **`app/refinement.css`**, `app/page.tsx`, `components/SiteHeader.tsx`, `components/SiteFooter.tsx`, `components/AnnouncementBar.tsx`, `components/Hero.tsx`, `components/MeetingStrip.tsx`, `components/HomeSections.tsx`, `components/MediaPlaceholder.tsx` |
+| Shared app and Home | `app/layout.tsx`, `app/robots.ts`, `app/globals.css`, `app/sections.css`, `app/refinement.css`, **`app/proportions.css`**, `app/page.tsx`, `components/SiteHeader.tsx`, `components/SiteFooter.tsx`, `components/AnnouncementBar.tsx`, `components/Hero.tsx`, `components/MeetingStrip.tsx`, `components/HomeSections.tsx`, `components/MediaPlaceholder.tsx` |
 | About and Messages | `app/about/page.tsx`, `components/HolisticSelector.tsx`, `app/messages/page.tsx`, `app/messages/[series-slug]/page.tsx`, `components/VaultSearch.tsx`, `components/SeriesFolder.tsx`, `components/ShareLink.tsx` |
 | Supporting routes | `app/partnership/page.tsx`, `app/foundation-school/page.tsx`, `app/events/priesthood-summit/page.tsx`, `app/events/revival-summit/page.tsx`, `app/events/territorial-engagement/page.tsx`, `app/publications/page.tsx`, `app/publications/[slug]/page.tsx`, `app/privacy/page.tsx`, `app/not-found.tsx` |
 | Supporting components | `components/AvailabilityNotice.tsx`, `components/EventTimeline.tsx`, `components/UpcomingEdition.tsx`, `components/TerritorialStatus.tsx` |
 | Content and logic | `content/site.ts`, `content/types.ts`, `content/fixtures.ts`, `content/service.ts`, `lib/gatherings.ts`, `lib/schedule.ts`, `lib/content-selectors.ts`, `lib/event-lifecycle.ts`, `lib/announcements.ts`, `lib/links.ts` |
 | Tests | `tests/schedule.test.mjs`, `tests/event-lifecycle.test.mjs`, `tests/content-selectors.test.mjs`, `tests/announcements.test.mjs` |
 | Temporary image studies | `public/visual-studies/hero-passage.webp`, `paper-study.webp`, `woven-mandate.webp`, `archive-folios.webp`, `connected-panels.webp` |
-| Documentation | `README.md`, `IMPLEMENTATION_PLAN.md`, `ASSET_MANIFEST.md`, `DECISION_LOG.md`, `REVIEW_REPORT.md`, `CREATIVE_REFINEMENT_AUDIT.md`, `DEPLOYMENT_PREVIEW.md` (deployment preparation; account connection pending) |
+| Documentation | `README.md`, `IMPLEMENTATION_PLAN.md`, `ASSET_MANIFEST.md`, `DECISION_LOG.md`, `REVIEW_REPORT.md`, `CREATIVE_REFINEMENT_AUDIT.md`, `PROPORTIONS_AUDIT.md`, `DEPLOYMENT_PREVIEW.md` (deployment preparation; Vercel connection pending) |
 
 ## 4. Features and interactions
 
@@ -76,11 +82,11 @@ These gaps block a production release, not review of the local visual and struct
 | `npm run typecheck` | Passed with no TypeScript diagnostics. |
 | `npm run test` | Passed: 13 tests for draft/future/consent filtering, WAT gathering boundaries and overrides, event registration and territorial phases, announcement windows/priority. |
 | `npm run build` | Passed. Next generated 18 static pages, including `robots.txt`, and on-demand summit/territorial routes. All eight collection detail URLs are generated. |
-| Browser route inspection | Production screenshots inspected across Home, About, Messages and Partnership at desktop/mobile widths. Nine primary/supporting routes were checked at 320, 390, 768 and 1280px. Initial 320px overflow in About, Partnership and Priesthood Summit was corrected; the final 320px About render and all final 1280px routes showed no horizontal overflow. |
+| Browser route inspection | Production screenshots inspected across Home, About, Messages and Partnership; the screenshot benchmark was compared with a live 1903px render. Container measurements cover 1280, 1366, 1440, 1536, 1903, 1920 and 2200px, plus 768, 390 and 320px. Ten routes were checked at desktop and phone sizes. Major headline size was consistent at each breakpoint. The 320px body overflow was fixed; a 1px Revival timeline overflow received a narrow-width control correction. |
 | Browser interactions | Mobile menu opened and exposed all four actions; Vault search for “Prayer” returned the one matching collection after refinement. Earlier interaction review also confirmed folder detail navigation, About tab updates and Revival timeline keyboard behavior. |
 | Preview/indexing | Local `http://localhost:3000/` served successfully. Browser DOM showed `noindex, nofollow`; `robots.txt` disallows all crawlers and the response header carries `X-Robots-Tag`. No public Vercel URL exists. |
 
-**Build-size snapshot, not field performance:** The final prerendered Home HTML is 53,578 bytes. Its eight referenced JavaScript chunks total 604,935 bytes raw / **190,625 bytes gzip** (about 186 KiB), narrowly below the PRD's proposed 200 KB compressed JavaScript budget. The one built CSS file is 81,026 bytes raw / 16,905 bytes gzip. The five new source WebPs total 734,138 bytes on disk; 12 self-hosted font subset files total 296,832 bytes on disk. These are project/build asset inventories, not a browser transfer measurement. Next serves responsive derivatives for `next/image` studies; CSS background images and font subsets need a throttled-network audit. No measured LCP, INP, CLS or final transfer size is claimed. No Lighthouse/mobile throttling, real-user measurement, full WCAG audit, screen-reader session, Safari/Firefox/Edge or physical-device test was completed.
+**Earlier build-size snapshot, not field performance:** Before the latest proportion CSS, the prerendered Home HTML was 53,578 bytes. Its eight referenced JavaScript chunks totaled 604,935 bytes raw / **190,625 bytes gzip** (about 186 KiB), narrowly below the PRD's proposed 200 KB compressed JavaScript budget. The earlier CSS file was 81,026 bytes raw / 16,905 bytes gzip. The five source WebPs totaled 734,138 bytes on disk; 12 self-hosted font subset files totaled 296,832 bytes on disk. These are project/build asset inventories, not a browser transfer measurement or current final-asset benchmark. Next serves responsive derivatives for `next/image` studies; CSS background images and font subsets need a throttled-network audit. No measured LCP, INP, CLS or final transfer size is claimed. No Lighthouse/mobile throttling, real-user measurement, full WCAG audit, screen-reader session, Safari/Firefox/Edge or physical-device test was completed.
 
 ## 7. Outstanding issues and assets
 
@@ -89,7 +95,7 @@ These gaps block a production release, not review of the local visual and struct
 3. **Live infrastructure:** CMS/editor authentication, protected draft preview, secure form store, server validation/rate limiting/idempotency, admin access, retention/deletion policy and approved notice/recipients.
 4. **Verified destinations:** precise map pin, contact/social/Telegram URLs and any external registration destinations.
 5. **Release QA:** final-content proofreading, image rights/alt text, screen-reader and keyboard audit, contrast check, reduced-motion/device testing, mobile network performance, security/privacy review and operational editorial handoff.
-6. **Deployment:** The project has no Git remote, linked Vercel project, public preview URL or production domain configuration. The latest request reauthorizes an updated preview; account/repository connection is still necessary.
+6. **Deployment:** GitHub `origin` is connected to `Curegis-0528/PRM`. No linked Vercel project, public preview URL or production domain configuration exists. These proportion changes remain local until pushed.
 
 ## 8. Recommended next steps
 
@@ -97,6 +103,6 @@ These gaps block a production release, not review of the local visual and struct
 2. Supply the P0 identity, photography, series artwork/content and verified contact/map information in `ASSET_MANIFEST.md`, with permissions and alt text. Replace assets and retune crops/performance.
 3. Choose the CMS and secure submission architecture; confirm privacy and form rules. Connect these through the existing service boundary, then test actual persistence, duplicate/error paths and editor publishing.
 4. Run final accessibility, cross-browser/device, security and throttled-network audits with real assets. Resolve issues and establish production SEO once a domain and launch decision exist.
-5. Connect GitHub/Vercel to the prepared separate preview project, publish the noindexed build and verify a persistent branch URL. Keep production separate and do not enable live submissions before their release checks pass.
+5. When deployment work resumes, connect the existing GitHub repository to the prepared separate Vercel preview project, publish the noindexed build and verify a persistent branch URL. Keep production separate and do not enable live submissions before their release checks pass.
 
 **Review status:** The creative refinement preserves the PRD architecture and functional boundaries. It is ready for a creative and technical review of the local build. The public deployment and official content integrations remain separate outstanding requirements.

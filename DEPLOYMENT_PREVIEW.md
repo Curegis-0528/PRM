@@ -4,7 +4,7 @@ This document describes the development preview only. It does not designate or c
 
 ## Intended setup
 
-- **GitHub repository:** private `prm-website` repository under the Curegis-approved account or organisation.
+- **GitHub repository:** `https://github.com/Curegis-0528/PRM.git` is connected as `origin` and is currently public. Keep private files and credentials out of the repository.
 - **Default branch:** `main`, kept as the source baseline.
 - **Designated deployment branch:** `preview`. Pushes to this branch trigger Vercel's Git integration automatically.
 - **Vercel project:** a separate project named `prm-website-preview`, connected to the private GitHub repository. Do not connect PRM's eventual production domain to this project.
@@ -21,8 +21,8 @@ Search-engine controls are not access controls. If later work needs restricted r
 ## Safe connection sequence
 
 1. Sign in to GitHub and Vercel through their official account flows. Do not paste passwords, personal access tokens, or one-time codes into source files or this document.
-2. Create the GitHub repository as **private**. Keep the local `.gitignore` in place before the first commit; it excludes `.env*`, `node_modules/`, `.next/`, `.vercel/`, and TypeScript build cache.
-3. Push `main` and `preview` to the repository. Verify the tracked file list excludes credentials, local environment files, build output, and private assets.
+2. The GitHub repository already exists. Keep the local `.gitignore` in place; it excludes `.env*`, `node_modules/`, `.next/`, `.vercel/`, and TypeScript build cache.
+3. When deployment resumes, push the reviewed `preview` branch to this repository. Verify the tracked file list excludes credentials, local environment files, build output, and private assets.
 4. In Vercel, import the GitHub repository into a **new preview-only project** named `prm-website-preview`. Grant the Vercel GitHub App access only to this repository where possible. Use the Next.js preset and project root `/`. Keep the project's Production Branch as `main`; `vercel.json` disables its automatic deployment. Do not add a production domain.
 5. Leave environment variables empty for this checkpoint. When later integrations need them, enter values only in Vercel's encrypted environment-variable settings, scoped to Preview, and document variable **names** only. Never commit values or prefix server secrets with `NEXT_PUBLIC_`.
 6. Confirm the `preview` deployment completed. Open the stable branch URL in a signed-out browser session to verify public access. Check the HTML robots meta tag and `X-Robots-Tag` response header for `noindex`.
@@ -42,7 +42,7 @@ The deployment runs automatically after the push. Do not push private files or c
 
 ## Status
 
-- GitHub repository: pending account connection.
+- GitHub repository: connected as `origin`; `main` was pushed previously. The latest local proportion correction has not been pushed.
 - Vercel project and Git integration: pending account connection.
 - Stable public preview URL: pending first successful deployment.
-- Website creative direction and functionality: unchanged by this deployment setup.
+- Website creative direction and functionality: unchanged by deployment preparation.
