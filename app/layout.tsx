@@ -5,6 +5,7 @@ import "@fontsource-variable/newsreader/wght-italic.css";
 import "./globals.css";
 import "./sections.css";
 import "./refinement.css";
+import "./proportions.css";
 import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { announcements } from "@/content/fixtures";
 

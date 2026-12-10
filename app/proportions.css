@@ -1,0 +1,322 @@
+/* Proportional standards for laptop-first layouts. This layer follows the
+   editorial art direction and is the source for future scale adjustments. */
+:root {
+  --content-max: 1200px;
+  --page-gutter: clamp(20px, 5.2vw, 72px);
+  --display-max: clamp(58px, 5.2vw, 86px);
+  --display-large: clamp(48px, 4.65vw, 72px);
+  --display-medium: clamp(40px, 3.8vw, 60px);
+  --section-space: clamp(76px, 7vw, 112px);
+  --composition-gap: clamp(36px, 4.4vw, 64px);
+}
+
+/* Type: the existing current-teaching headline sets the display ceiling. */
+.section-space { padding-block: var(--section-space); }
+.section-space h1, .section-space h2,
+.partner-opening h1, .revival-opening h1, .about-closing h2 {
+  font-size: var(--display-large);
+  line-height: .98;
+  letter-spacing: -.055em;
+}
+.section-kicker, .section-space p.section-kicker {
+  margin-bottom: 20px;
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: .16em;
+}
+.section-kicker::before { width: 29px; }
+.section-space p { line-height: 1.6; }
+.section-lead { font-size: clamp(17px, 1.4vw, 20px) !important; }
+.editorial-link { margin-top: 23px; }
+
+/* Navigation and first viewport. The hero remains cinematic, with a measured
+   headline and enough room for an actual next-section cue at laptop height. */
+.header-inner { height: 80px; }
+.hero-stage { min-height: clamp(600px, calc(100svh - 115px), 720px); }
+.hero-frame { padding-top: 108px; padding-bottom: 42px; }
+.hero-copy { max-width: 710px; padding-top: 0; }
+.hero-eyebrow { margin-bottom: 23px; }
+.hero h1 { max-width: 710px; font-size: var(--display-max); line-height: .96; letter-spacing: -.063em; }
+.hero h1 em { letter-spacing: -.063em; }
+.hero-lead { max-width: 510px; margin: 26px 0 27px; font-size: clamp(16px, 1.2vw, 18px); }
+.hero-actions .button-gold { min-width: 190px; }
+.meeting-strip-inner { min-height: 108px; padding-block: 17px; }
+.meeting-title { font-size: 26px; }
+.footer-top { padding-block: 80px 70px; }
+
+/* Home identity: label and statement share the same column, then the body
+   balances the composition without pushing the imagery far below the fold. */
+.home-about-grid { column-gap: 18px; }
+.home-about-grid .section-kicker {
+  grid-column: 1 / 9;
+  grid-row: 1;
+  margin-top: 0;
+  margin-bottom: 18px;
+}
+.home-about-grid h2 {
+  grid-column: 1 / 9;
+  grid-row: 2;
+  max-width: 780px;
+  font-size: var(--display-large);
+}
+.home-about-copy {
+  grid-column: 9 / 13;
+  grid-row: 2;
+  align-self: end;
+  margin-top: 0;
+  padding-left: 8px;
+}
+.home-about-copy > p:not(.section-kicker) { margin-top: 0; }
+.home-about-copy > p:not(.section-kicker):not(.section-lead) { font-size: 14px; }
+.home-about-images { height: 530px; margin-top: 54px; }
+.about-image-large { width: 69%; height: 470px; }
+.about-image-small { width: 36%; height: 300px; box-shadow: -16px -16px 0 var(--warm-white); }
+
+/* Home messages: keep the archive metaphor, scale the feature to its content. */
+.home-messages-head { margin-bottom: 45px; }
+.home-messages-head h2 { font-size: var(--display-large); }
+.home-messages-head > p { max-width: 375px; }
+.current-teaching-panel { min-height: 490px; }
+.current-panel-copy { width: 51%; min-height: 490px; padding: 52px 5% 48px 3%; }
+/* Keep the existing clamp as the reference, including its 86px desktop cap. */
+.current-teaching-panel h3 { font-size: clamp(58px, 5.2vw, 86px); }
+.collection-row-head { margin-top: 53px; margin-bottom: 12px; padding-bottom: 18px; }
+.collection-row-head h3 { font-size: 34px; }
+.home-collection-row .series-folder { padding-block: 17px 16px; }
+.series-folder-compact .folder-object { height: 135px; }
+.series-folder-compact .folder-info strong { font-size: 22px; }
+
+/* Home participation and stories retain distinct image-led rhythms. */
+.place-intro { margin-bottom: 48px; }
+.place-intro h2 { font-size: var(--display-large); }
+.pathway-grid { grid-template-columns: 1.05fr .95fr; gap: 0 6%; }
+.pathway { min-height: 170px; padding-block: 20px; }
+.pathway h3 { margin-top: 8px; font-size: clamp(30px, 2.65vw, 40px); }
+.pathway p { margin-bottom: 12px; }
+.pathway-featured { min-height: 520px; margin-top: 17px; }
+.pathway-featured > div:last-child { padding: clamp(30px, 3vw, 45px); }
+.pathway-featured h3 { font-size: var(--display-medium); line-height: 1; }
+.stories-grid h2 { font-size: var(--display-large); }
+.story-stage { min-height: 480px; margin-top: 46px; }
+.home-stories .story-pending, .home-stories .story-approved { width: min(58%, 650px); padding: clamp(28px, 3.3vw, 48px); }
+.home-stories .story-pending p, .home-stories .story-approved blockquote { font-size: clamp(30px, 2.7vw, 40px) !important; }
+
+/* The mandate and contact become useful, compact transitions. */
+.home-partnership { min-height: 0; }
+.partnership-content { padding-block: clamp(100px, 9vw, 130px); }
+.partnership-content h2 { max-width: 920px; font-size: var(--display-max); line-height: .97; }
+.partnership-content > p:not(.section-kicker) { margin-block: 24px; }
+.partnership-media-note { margin-top: 28px; }
+.contact-grid { grid-template-columns: .92fr 1fr; gap: 7%; }
+.contact-grid h2 { font-size: var(--display-large); }
+.contact-grid .media-placeholder { min-height: 500px; }
+.contact-details { margin-top: 35px; }
+.contact-details div { padding-block: 13px; }
+
+/* About: a measured opening, editorial statement, then compact interactions. */
+.about-opening { min-height: 0; padding-block: 95px 80px; }
+.about-opening h1 { font-size: var(--display-max); line-height: .97; }
+.about-opening > div > p:last-child { margin-top: 23px; }
+.about-opening .media-placeholder { height: 455px; margin-top: 42px; }
+.story-layout h2, .about-vision h2, .development-head h2,
+.mission-content h2, .values-layout h2, .about-closing h2 { font-size: var(--display-large); line-height: .98; }
+.about-vision { padding-block: 100px; }
+.about-vision blockquote { margin-top: 48px; font-size: clamp(27px, 2.6vw, 39px); }
+.development-head { margin-bottom: 42px; }
+.about-mission { min-height: 0; }
+.mission-content { padding-block: 100px; }
+.mission-content blockquote { margin-top: 38px; font-size: clamp(26px, 2.5vw, 38px); }
+.values-layout li { padding-block: 21px; font-size: clamp(24px, 2.1vw, 32px); }
+.gathering-links a { min-height: 96px; }
+.gathering-links a strong { font-size: clamp(28px, 2.6vw, 38px); }
+.about-closing { padding-block: 105px; }
+
+/* Message Vault: folders remain tactile; search and empty states stay intact. */
+.messages-opening h1 { font-size: var(--display-max); }
+.current-vault { min-height: 385px; padding: 29px; }
+.current-vault-art { height: 125px; }
+.current-vault h2 { font-size: 36px; }
+.vault-heading h2 { font-size: var(--display-large); }
+.vault-search { margin-top: 35px; }
+.vault-count { margin-bottom: 25px !important; }
+.vault-grid { gap: 35px 2.5%; }
+.vault-grid .folder-object { height: 180px; }
+.vault-grid .folder-info strong { font-size: clamp(26px, 2.1vw, 33px); }
+.series-folder:hover .sheet-one, .series-folder:focus-visible .sheet-one { transform: translateY(-10px) rotate(-8deg); }
+.series-folder:hover .sheet-two, .series-folder:focus-visible .sheet-two { transform: translateY(-15px) rotate(8deg); }
+.written-layout .publication-shelf { min-height: 350px; }
+.telegram-section h2, .series-opening h1 { font-size: var(--display-large); }
+.series-hero-folder { min-height: 390px; }
+.series-opening .back-to-vault { margin-bottom: 35px; }
+
+/* Supporting routes. Image planes shrink with the type while preserving the
+   established asymmetry and contrast between each page. */
+.partner-opening { min-height: 0; }
+.partner-opening > .page-shell { padding-block: 110px; }
+.partner-opening h1 { max-width: 920px; font-size: var(--display-max); }
+.partner-vision-grid .media-placeholder { min-height: 450px; }
+.partner-significance h2 { font-size: var(--display-large); }
+.foundation-opening { padding-block: 90px; }
+.foundation-opening h1 { font-size: var(--display-max); }
+.foundation-symbol { min-height: 450px; }
+.priesthood-opening-grid { min-height: 0; }
+.priesthood-opening h1 { font-size: var(--display-max); }
+.priesthood-editions { margin-top: 35px; }
+.priesthood-editions article { min-height: 230px; padding: 26px; }
+.priesthood-editions h3 { margin-top: 25px; font-size: clamp(32px, 3vw, 45px); }
+.revival-opening { min-height: 610px; }
+.revival-opening > .page-shell { padding-block: 100px; }
+.revival-opening h1 { font-size: var(--display-max); }
+.revival-opening small { margin-top: 32px; }
+.event-timeline { margin-top: 38px; }
+.timeline-years button { min-height: 68px; font-size: 26px; }
+.timeline-panel { min-height: 260px; padding-block: 35px; }
+.timeline-panel h3 { margin-top: 20px; font-size: var(--display-medium); }
+.territory-opening > .page-shell { padding-block: 105px; }
+.territory-opening h1 { font-size: var(--display-max); }
+.publications-opening { padding-block: 105px; }
+.publications-opening h1 { font-size: var(--display-max); }
+.publications-empty { margin-block: 45px; }
+.publication-shelf { min-height: 350px; }
+.privacy-page, .publication-detail, .not-found-page { min-height: 0; }
+.privacy-content h1, .publication-detail h1, .not-found-page h1 { font-size: var(--display-large); }
+
+@media (max-width: 1100px) {
+  .home-about-grid h2 { grid-column: 1 / 9; }
+  .home-about-copy { grid-column: 9 / 13; margin-top: 0; }
+  .home-about-images { height: 475px; }
+  .about-image-large { height: 430px; }
+  .about-image-small { height: 265px; }
+  .current-panel-copy { width: 56%; }
+}
+
+@media (max-width: 800px) {
+  :root {
+    --display-max: clamp(49px, 7vw, 58px);
+    --display-large: clamp(44px, 6.2vw, 53px);
+    --display-medium: clamp(38px, 5.5vw, 46px);
+    --section-space: 72px;
+  }
+  .header-inner { height: 76px; }
+  .mobile-nav:not([hidden]) { top: 76px; }
+  .hero-stage { min-height: 680px; }
+  .hero-frame { padding-top: 100px; padding-bottom: 34px; }
+  .hero h1 { font-size: var(--display-max); }
+  .home-about-grid { grid-template-columns: 1fr 1fr; }
+  .home-about-grid .section-kicker { grid-column: 1 / -1; }
+  .home-about-grid h2 { grid-column: 1 / -1; grid-row: 2; }
+  .home-about-copy { grid-column: 2; grid-row: 3; margin-top: 25px; }
+  .home-about-images { height: 420px; margin-top: 45px; }
+  .about-image-large { height: 390px; }
+  .about-image-small { height: 240px; }
+  .home-messages-head h2, .place-intro h2, .stories-grid h2,
+  .contact-grid h2, .about-opening h1, .messages-opening h1,
+  .foundation-opening h1 { font-size: var(--display-large); }
+  .current-teaching-panel, .current-panel-copy { min-height: 440px; }
+  .current-panel-copy { width: 68%; }
+  .pathway-featured { min-height: 500px; }
+  .story-stage { min-height: 440px; }
+  .contact-grid .media-placeholder { min-height: 440px; }
+  .about-opening { min-height: 0; padding-block: 72px; }
+  .about-opening .media-placeholder { height: 400px; }
+  .about-vision { padding-block: 82px; }
+  .mission-content { padding-block: 82px; }
+  .partner-vision-grid .media-placeholder, .foundation-symbol { min-height: 400px; }
+  .vault-grid .folder-object { height: 155px; }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --display-max: clamp(43px, 11vw, 50px);
+    --display-large: clamp(39px, 10vw, 47px);
+    --display-medium: clamp(35px, 9vw, 42px);
+    --section-space: 62px;
+  }
+  .section-kicker, .section-space p.section-kicker { margin-bottom: 17px; font-size: 9px; }
+  .section-space p { font-size: 15px; }
+  .header-inner { height: 72px; }
+  .mobile-nav:not([hidden]) { top: 72px; }
+  .hero-stage { min-height: max(650px, 88svh); }
+  .hero-frame { gap: 28px; padding-top: 105px; padding-bottom: 25px; }
+  .hero-eyebrow { margin-bottom: 17px; }
+  .hero h1 { font-size: var(--display-max); line-height: 1; }
+  .hero-lead { margin-block: 21px 22px; font-size: 15px; }
+  .hero-actions .button-gold { min-width: 0; }
+  .meeting-strip-inner { padding-block: 18px; }
+  .home-about-grid { display: block; }
+  .home-about-grid h2 { font-size: var(--display-large); }
+  .home-about-copy { margin-top: 22px; padding-left: 0; }
+  .home-about-images { height: 345px; margin-top: 37px; }
+  .about-image-large { width: 81%; height: 320px; }
+  .about-image-small { width: 47%; height: 190px; }
+  .home-messages-head { margin-bottom: 30px; }
+  .home-messages-head h2 { font-size: var(--display-large); }
+  .home-messages-head > p { margin-top: 20px; }
+  .current-teaching-panel, .current-panel-copy { min-height: 435px; }
+  .current-panel-copy { width: 100%; padding: 190px 25px 30px; }
+  .current-teaching-panel h3 { font-size: clamp(43px, 11vw, 50px); }
+  .collection-row-head { margin-top: 37px; }
+  .home-collection-row { grid-auto-columns: minmax(208px, 70%); }
+  .series-folder-compact .folder-object { height: 120px; }
+  .place-intro { margin-bottom: 32px; }
+  .place-intro h2 { font-size: var(--display-large); }
+  .place-intro > p:last-child { margin-top: 20px; }
+  .pathway-featured { min-height: 440px; margin-bottom: 18px; }
+  .pathway-featured h3 { font-size: var(--display-medium); }
+  .pathway:not(.pathway-featured) { min-height: 180px; }
+  .pathway h3 { font-size: 30px; }
+  .stories-grid h2 { font-size: var(--display-large); }
+  .stories-context { margin-top: 20px; }
+  .story-stage { min-height: 400px; margin-top: 30px; }
+  .home-stories .story-pending, .home-stories .story-approved { width: 100%; padding: 25px; }
+  .home-stories .story-pending p, .home-stories .story-approved blockquote { font-size: 28px !important; }
+  .partnership-content { padding-block: 80px; }
+  .partnership-content h2 { font-size: var(--display-max); }
+  .contact-grid h2 { font-size: var(--display-large); }
+  .contact-grid .media-placeholder { min-height: 330px; margin-top: 32px; }
+  .contact-details { margin-top: 25px; }
+  .about-opening { padding-block: 65px; }
+  .about-opening h1 { font-size: var(--display-max); }
+  .about-opening .media-placeholder { height: 335px; margin-top: 30px; }
+  .about-vision { padding-block: 72px; }
+  .about-vision h2, .mission-content h2, .about-closing h2 { font-size: var(--display-large); }
+  .about-vision blockquote { margin-top: 30px; font-size: 26px; }
+  .mission-content { padding-block: 75px; }
+  .mission-content blockquote { margin-top: 28px; font-size: 25px; }
+  .development-head { margin-bottom: 28px; }
+  .values-layout li { padding-block: 16px; font-size: 24px; }
+  .gathering-links a { min-height: 0; padding-block: 22px; }
+  .about-closing { padding-block: 76px; }
+  .messages-opening h1 { font-size: var(--display-max); }
+  .current-vault { min-height: 315px; margin-top: 28px; }
+  .current-vault-art { height: 100px; }
+  .vault-heading h2 { font-size: var(--display-large); }
+  .vault-grid .folder-object { height: 135px; }
+  .vault-grid .folder-info strong { font-size: 21px; }
+  .written-layout .publication-shelf { min-height: 295px; }
+  .telegram-section h2, .series-opening h1 { font-size: var(--display-large); }
+  .series-hero-folder { min-height: 300px; }
+  .partner-opening { min-height: 0; }
+  .partner-opening > .page-shell { padding-block: 85px; }
+  .partner-opening h1 { font-size: var(--display-max); }
+  .partner-vision-grid .media-placeholder, .event-about-grid .media-placeholder,
+  .event-moments-grid .media-placeholder { min-height: 320px; }
+  .foundation-opening { padding-block: 70px; }
+  .foundation-opening h1 { font-size: var(--display-max); }
+  .foundation-symbol { min-height: 320px; }
+  .priesthood-opening h1, .revival-opening h1, .territory-opening h1,
+  .publications-opening h1 { font-size: var(--display-max); }
+  .revival-opening { min-height: 530px; }
+  .revival-opening > .page-shell { padding-block: 85px; }
+  .territory-opening > .page-shell { padding-block: 75px; }
+  .publications-opening { padding-block: 75px; }
+  .privacy-content h1, .publication-detail h1, .not-found-page h1 { font-size: var(--display-large); }
+}
+
+@media (max-width: 370px) {
+  .hero h1, .partner-opening h1, .priesthood-opening h1,
+  .revival-opening h1, .territory-opening h1 { font-size: 43px; }
+  .about-opening h1 { font-size: 43px; }
+  .about-vision h2, .mission-content h2, .about-closing h2 { font-size: 39px; }
+  .partner-significance h2 { font-size: 39px; }
+}
