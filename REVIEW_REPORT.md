@@ -7,6 +7,8 @@
 
 ## Latest content and interface correction — 12 December 2026
 
+**Teaching title refinement:** Numbered parts now appear with parenthesized Roman numerals, following “The Stages of Destiny (II).” This applies to the Discipleship Manual, Priesthood, Financial Freedom, Basic Doctrine and the numbered Purpose title. `lib/teaching-title.ts` handles presentation; the 54 canonical supplied titles and Telegram URLs remain intact. The formatter is also used by the dormant Vault search component for future search consistency.
+
 Baseline commit `c3df5c9` preserved the pre-change implementation. The 54 PRM-supplied teachings are centralized in `content/teaching-catalog.ts`, assigned to five existing series in their supplied order, and linked to their exact Telegram posts. Counts derive from published records: Discipleship Manual 18, Purpose 7, Priesthood 12, Financial Freedom 5 and Basic Doctrine 12. The remaining three folders retain their routes and direct visitors to the official general Telegram archive without implying that no teachings exist. No collection was inferred to be current.
 
 The visible Vault search interface was removed while its reusable component remains in source for future scale. Series pages show numbered, ruled teaching rows with direct “Listen on Telegram” actions; long titles wrap on mobile. The supplied channel also powers the Messages archive action and a footer Telegram icon. About gathering rows have always been full links; visible ↗ indicators and restrained hover/focus motion now make that action clear. The programme name is “40 Days Territorial Engagement” on Home, About and in the footer; the existing URL remains unchanged.

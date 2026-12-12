@@ -4,6 +4,7 @@ import { integrations } from "@/content/fixtures";
 import { getCurrentSeries, getLatestCurrentTeaching, getPublishedSeries, getPublishedTestimonies } from "@/content/service";
 import { MediaPlaceholder } from "@/components/MediaPlaceholder";
 import { SeriesFolder } from "@/components/SeriesFolder";
+import { displayTeachingTitle } from "@/lib/teaching-title";
 import { directionsUrl } from "@/lib/links";
 
 export function HomeSections() {
@@ -44,7 +45,7 @@ export function HomeSections() {
             <div className="current-panel-copy">
               <p className="overline">Currently teaching</p>
               {current ? (
-                <><h3>{current.title}</h3><p>{latest ? `Latest teaching: ${latest.title}` : "Teaching details will be added when approved."}</p><Link className="light-link" href={`/messages/${current.slug}`}>Explore the Series</Link></>
+                <><h3>{current.title}</h3><p>{latest ? `Latest teaching: ${displayTeachingTitle(latest)}` : "Teaching details will be added when approved."}</p><Link className="light-link" href={`/messages/${current.slug}`}>Explore the Series</Link></>
               ) : (
                 <><h3>Explore the Message Vault.</h3><p>No current series has been designated. Browse the collections supplied by the ministry while PRM confirms its current teaching series.</p><Link className="light-link" href="/messages#vault">Browse collections</Link></>
               )}

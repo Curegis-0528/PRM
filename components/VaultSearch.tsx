@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import type { MessageSeries } from "@/content/types";
 import { SeriesFolder } from "@/components/SeriesFolder";
+import { displayTeachingTitle } from "@/lib/teaching-title";
 
 export function VaultSearch({ series }: { series: MessageSeries[] }) {
   const [query, setQuery] = useState("");
@@ -13,7 +14,7 @@ export function VaultSearch({ series }: { series: MessageSeries[] }) {
       item.title.toLocaleLowerCase().includes(needle) ||
       item.description?.toLocaleLowerCase().includes(needle) ||
       item.teachings.some((teaching) => teaching.state === "published" &&
-        (teaching.title.toLocaleLowerCase().includes(needle) || teaching.summary?.toLocaleLowerCase().includes(needle)))
+        (teaching.title.toLocaleLowerCase().includes(needle) || displayTeachingTitle(teaching).toLocaleLowerCase().includes(needle) || teaching.summary?.toLocaleLowerCase().includes(needle)))
     );
   }, [query, series]);
 

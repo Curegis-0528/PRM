@@ -27,6 +27,7 @@ Open `http://localhost:3000` for development. `npm run start` serves the product
 - `content/service.ts`: one public content access boundary shared by Home, Messages and events. Replace its fixture imports with a protected CMS repository when selected.
 - `content/types.ts`: public content contracts, including approval flags for media, publication states and event lifecycle fields.
 - `lib/`: pure selectors, WAT schedule and event calculations, announcement selection and safe link helpers.
+- `lib/teaching-title.ts`: editorial Roman numeral display for numbered teaching parts; canonical supplied titles remain in the catalog.
 - `tests/`: Node tests for publication filtering and time-sensitive states.
 
 The eight supplied collection names and 54 supplied teaching records are represented centrally. Discipleship Manual (18), Purpose (7), Priesthood (12), Financial Freedom (5) and Basic Doctrine (12) have direct Telegram links. Superiority of Prayer, The Believer's Foundation and Wisdom Series remain visible without individual records and link to the general archive. A current series, testimonies, publications, future events and announcements are not invented. Adding content to fixtures requires a rebuild; **this is not a CMS**. Production publishing requires an authenticated editorial system, secure media storage and private submissions.
