@@ -13,12 +13,14 @@ export type ApprovedMedia = {
 
 export type Teaching = {
   id: string;
+  seriesId: string;
   title: string;
   sequence: number;
   state: PublicationState;
   taughtAt?: string;
   publishedAt?: string;
   minister?: string;
+  description?: string;
   summary?: string;
   durationSeconds?: number;
   audioUrl?: string;

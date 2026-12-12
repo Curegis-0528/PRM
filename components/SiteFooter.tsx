@@ -27,7 +27,7 @@ export function SiteFooter() {
             <Link href="/partnership">Partnership</Link>
             <Link href="/events/priesthood-summit">Priesthood Summit</Link>
             <Link href="/events/revival-summit">Revival Summit</Link>
-            <Link href="/events/territorial-engagement">Territorial Engagement</Link>
+            <Link href="/events/territorial-engagement">40 Days Territorial Engagement</Link>
           </div>
         </nav>
         <div className="footer-gathering">
@@ -37,6 +37,7 @@ export function SiteFooter() {
           {mapUrl && <a href={mapUrl} target="_blank" rel="noopener noreferrer">Get directions</a>}
           {integrations.contactEmail && <a href={`mailto:${integrations.contactEmail}`}>Email PRM</a>}
           {integrations.contactPhone && <a href={`tel:${integrations.contactPhone}`}>Call PRM</a>}
+          {integrations.telegramUrl && <a className="footer-telegram" href={integrations.telegramUrl} target="_blank" rel="noopener noreferrer" aria-label="PRM message archive on Telegram"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m21 3-3.7 18-5.8-4.2-2.9 2.4.6-4.8L20.8 3.3 7.1 13.1 3 11.8 21 3Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/></svg><span>Telegram archive</span></a>}
         </div>
       </div>
       <div className="footer-bottom page-shell">

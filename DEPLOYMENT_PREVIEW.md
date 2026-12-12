@@ -7,7 +7,7 @@ This document describes the development preview only. It does not designate or c
 - **GitHub repository:** `https://github.com/Curegis-0528/PRM.git` is connected as `origin` and is currently public. Keep private files and credentials out of the repository.
 - **Default branch:** `main`, kept as the source baseline.
 - **Designated deployment branch:** `preview`. Pushes to this branch trigger Vercel's Git integration automatically.
-- **Vercel project:** a separate project named `prm-website-preview`, connected to the private GitHub repository. Do not connect PRM's eventual production domain to this project.
+- **Vercel project:** a separate project named `prm-website-preview`, connected to the GitHub repository. Do not connect PRM's eventual production domain to this project.
 - **Public URL:** use Vercel's stable Git branch URL for `preview`. The exact URL is assigned after the first successful deployment and must be verified before recording it here.
 
 Vercel's [Git integration](https://vercel.com/docs/git) creates deployments on branch pushes. Its [branch URL](https://vercel.com/docs/deployments/generated-urls) points to the latest deployment from that branch without changing across pushes. `vercel.json` permits deployment from `preview` and disables automatic deployment from other branches in this project. There is no GitHub Actions token or Vercel API token in this workflow.

@@ -46,7 +46,7 @@ export function HomeSections() {
               {current ? (
                 <><h3>{current.title}</h3><p>{latest ? `Latest teaching: ${latest.title}` : "Teaching details will be added when approved."}</p><Link className="light-link" href={`/messages/${current.slug}`}>Explore the Series</Link></>
               ) : (
-                <><h3>Explore the Message Vault.</h3><p>No current series has been designated. Browse the collections supplied by the ministry while teaching details are prepared.</p><Link className="light-link" href="/messages#vault">Browse collections</Link></>
+                <><h3>Explore the Message Vault.</h3><p>No current series has been designated. Browse the collections supplied by the ministry while PRM confirms its current teaching series.</p><Link className="light-link" href="/messages#vault">Browse collections</Link></>
               )}
             </div>
           </div>
@@ -64,7 +64,7 @@ export function HomeSections() {
             <article className="pathway pathway-featured"><MediaPlaceholder label="Discipleship and growth" tone="gold" studySrc="/visual-studies/connected-panels.webp" /><div><span>Foundation School</span><h3>Build on the right foundation.</h3><p>Establish strong Biblical foundations for a life of spiritual growth and maturity.</p><Link href="/foundation-school">Explore Foundation School</Link></div></article>
             <article className="pathway pathway-gathering"><span>Ministry Gatherings</span><h3>Gather in the Word and prayer.</h3><p>Join us in the Word, prayer and fellowship as we grow together in Christ.</p><Link href="/#visit">Worship With Us</Link></article>
             <article className="pathway pathway-events"><span>Special Gatherings</span><h3>Moments that bring us together.</h3><p>Be part of our annual summits and special ministry engagements.</p><Link href="/about#gatherings">Explore Our Events</Link></article>
-            <article className="pathway pathway-territory"><span>Territorial Engagement</span><h3>Prayer for the land.</h3><p>Join us as we labour in prayer for the redemption and liberation of the land.</p><Link href="/events/territorial-engagement">Discover More</Link></article>
+            <article className="pathway pathway-territory"><span>40 Days Territorial Engagement</span><h3>Prayer for the land.</h3><p>Join us as we labour in prayer for the redemption and liberation of the land.</p><Link href="/events/territorial-engagement">Discover More</Link></article>
           </div>
         </div>
       </section>

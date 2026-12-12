@@ -20,7 +20,9 @@
 | WAT regular schedule plus dated exceptions | Friday/Saturday 16:00 is supplied; cancellation/override records must be confirmed. | Implemented and boundary-tested; exception fixture empty. |
 | Event and territorial lifecycle guards | Registration and day counts need confirmed dates and status. | Implemented with empty future fixtures; no invented edition. External registration link requires a confirmed HTTPS URL and open state. |
 | No active personal-data forms | Fields, privacy terms, recipient, secure storage and intake policy are unapproved. A fake success would mislead visitors. | Closed/unavailable states implemented. Secure backend is a production blocker. |
-| Verified links only | PRD has no confirmed map pin, contact, Telegram or media URLs. | Actions hidden until verified. |
+| Verified links only | The PRM-supplied official Telegram channel and 54 post IDs are available; map pin, contact and media destinations are still unconfirmed. | Direct teaching links and general archive enabled. Other actions remain hidden until verified. |
+| Message Vault content and search | Eight folders fit the index without a search control. | Search UI removed, reusable component retained. Five folders contain 54 supplied records; three point visitors to the general Telegram archive without implying their teachings do not exist. Counts derive from published records. |
+| Gathering row affordance and naming | Whole rows already navigated but lacked a visible cue; the official programme name includes “40 Days.” | Visible ↗ indicators, focus/hover motion and full-row links. “40 Days Territorial Engagement” now appears on Home, About and footer; route slug stays stable. |
 | Global `noindex, nofollow` | Development content and placeholder imagery should not be indexed. | Implemented. Remove only after launch review and canonical/metadata setup. |
 | Preview deployment still unconnected | GitHub `origin` points to `Curegis-0528/PRM`; no Vercel project link or public preview URL is established. | Local production preview verified. The latest proportion correction is local. No credentials are stored in the site. |
 

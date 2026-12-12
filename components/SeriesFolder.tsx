@@ -1,9 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { MessageSeries } from "@/content/types";
+import { getPublishedTeachings } from "@/content/service";
 
 export function SeriesFolder({ series, compact = false }: { series: MessageSeries; compact?: boolean }) {
-  const count = series.teachings.length;
+  const count = getPublishedTeachings(series).length;
   return (
     <Link className={`series-folder folder-${series.theme} ${compact ? "series-folder-compact" : ""}`} href={`/messages/${series.slug}`} aria-label={`Open ${series.title} collection`}>
       <span className="folder-object" aria-hidden="true">
@@ -14,7 +15,7 @@ export function SeriesFolder({ series, compact = false }: { series: MessageSerie
       </span>
       <span className="folder-info">
         <strong>{series.title}</strong>
-        <span>{count ? `${count} ${count === 1 ? "teaching" : "teachings"}` : "Teachings to be added"}</span>
+        <span>{count ? `${count} ${count === 1 ? "teaching" : "teachings"}` : "Explore the collection"}</span>
       </span>
     </Link>
   );

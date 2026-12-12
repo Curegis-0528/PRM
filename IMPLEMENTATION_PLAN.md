@@ -16,7 +16,7 @@ No private content, form data or credentials are stored in the application. A se
 | 1. Foundation and navigation | Complete for prototype | Design tokens, self-hosted provisional fonts, skip link, primary navigation, mobile menu, footer, metadata and noindex. Official logo and type approval pending. |
 | 2. Home | Refined for creative review | Seven ordered sections, image-led hero, WAT meeting strip, editorial Vault feature/index, varied pathway composition, truthful testimony state, woven mandate and contact compositions. Official photography pending. |
 | 3. About | Complete for prototype | Distinct editorial composition, exact official vision/mission/values, five-area selector, testimonies and gatherings. Founding history and real stories pending. |
-| 4. Messages | Complete for prototype | Four ordered sections, eight supplied collections, folder interactions, search, detail routes, publication and Telegram boundaries. Teaching metadata/artwork pending. |
+| 4. Messages | Content integration complete for prototype | Four ordered sections, eight collections, folder interactions, detail routes and 54 PRM-supplied teachings in five collections. Direct Telegram posts and general archive enabled; search interface removed while its component remains available. Current-series designation and artwork pending. |
 | 5. Supporting experiences | Complete for prototype | Partnership, Foundation School, two distinct summit pages, territorial engagement, publications, privacy and 404. Registration remains unavailable until a real secure service is configured. |
 | 6. Living content and submissions | Integration boundary implemented; external dependencies pending | Shared public selectors, draft/future filtering, current series, announcement windows, event phases, WAT exceptions and 40-day count. CMS, private storage, authenticated admin and live forms pending. |
 | 7. QA and launch | Local proportion checks complete; release audit pending | Typecheck, production build, 13 focused tests and rendered browser inspection at 320, 390, 768, 1280, 1366, 1440, 1536, 1903, 1920 and 2200px. Physical devices, Safari/Firefox, screen reader, Lighthouse, privacy/security and real-media audits remain. |
@@ -24,10 +24,10 @@ No private content, form data or credentials are stored in the application. A se
 ## Remaining implementation order after review and handoff
 
 1. Review the refined art direction, then replace temporary studies with approved PRM logo, photography, artwork and video posters; approve or revise the type pairing. Recheck crop, contrast, alt text, dimensions and media weight.
-2. Ingest approved current-series designation, ordered teachings, listening links, testimonies with consent, publications and historical archive material through the content service.
+2. Obtain approved current-series designation, remaining three collection inventories, testimonies with consent, publications and historical archive material through the content service. The first 54 teaching titles and direct links are integrated.
 3. Select and connect a CMS with editor/admin roles, draft preview, publish control, validation, timestamps and media rights fields. Verify Home/Messages/events update from one source without a code edit.
 4. Confirm minimal form fields, intake policies, privacy notice, retention and recipients. Connect a private submission backend with server-side status checks, validation, rate limits, idempotency and authorised access; then enable the three submission flows.
-5. Verify venue destination and official contact/social/Telegram URLs before enabling them. Confirm schedule exception ownership and event lifecycle editorial process.
+5. Verify venue destination and official contact/social URLs before enabling them. The supplied official Telegram channel is integrated. Confirm schedule exception ownership and event lifecycle editorial process.
 6. Complete keyboard, screen-reader, contrast, reduced-motion, browser/device and throttled-network audits with final assets. Fix findings and review SEO/canonical/structured data before production indexing.
 7. Review the local proportion correction, then connect the existing GitHub repository to a separate Vercel preview project when deployment work resumes. Publish and verify a stable branch preview URL. Keep eventual production separate and development content noindexed.
 

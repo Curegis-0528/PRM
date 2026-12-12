@@ -1,9 +1,19 @@
 # PRM website — consolidated implementation review
 
-**Date:** 10 December 2026
+**Updated:** 12 December 2026
 
 **Source of truth:** `PRM_Website_PRD_v1.0.md` v1.0
-**Status:** Full local prototype, creative refinement and screenshot-led global proportion correction ready for Curegis/PRM review. Not a production launch. GitHub `origin` is connected, but no Vercel project or public preview URL has been established. Local production preview: `http://localhost:3000` while the server is running. The current correction remains local until pushed.
+**Status:** Full local prototype with the supplied Message Vault catalog integrated. Not a production launch. GitHub `origin` is connected; Vercel connection and a public preview URL require verification. The current changes remain local until pushed.
+
+## Latest content and interface correction — 12 December 2026
+
+Baseline commit `c3df5c9` preserved the pre-change implementation. The 54 PRM-supplied teachings are centralized in `content/teaching-catalog.ts`, assigned to five existing series in their supplied order, and linked to their exact Telegram posts. Counts derive from published records: Discipleship Manual 18, Purpose 7, Priesthood 12, Financial Freedom 5 and Basic Doctrine 12. The remaining three folders retain their routes and direct visitors to the official general Telegram archive without implying that no teachings exist. No collection was inferred to be current.
+
+The visible Vault search interface was removed while its reusable component remains in source for future scale. Series pages show numbered, ruled teaching rows with direct “Listen on Telegram” actions; long titles wrap on mobile. The supplied channel also powers the Messages archive action and a footer Telegram icon. About gathering rows have always been full links; visible ↗ indicators and restrained hover/focus motion now make that action clear. The programme name is “40 Days Territorial Engagement” on Home, About and in the footer; the existing URL remains unchanged.
+
+**Verification for this correction:** `npm run typecheck` passed; 14 Node tests passed, including expected post IDs, series assignments, order and uniqueness; `npm run build` passed and generated all eight series detail routes. The first sandboxed build was blocked by Windows path canonicalization, so the successful build ran with ordinary workspace access. Rendered desktop and 390px mobile checks covered the 18-row Discipleship list, long Financial Freedom titles, Vault index, gathering arrows and destination, Telegram footer link and empty/current states. No Lighthouse, physical-device or external Telegram page audit was performed. Official media, current-series designation, three remaining teaching inventories, CMS and secure registration services remain outstanding.
+
+The sections below record the earlier prototype review and proportion pass. Their prior content-availability and search observations have been superseded by the correction above.
 
 ## Latest visual correction — 10 December 2026
 
