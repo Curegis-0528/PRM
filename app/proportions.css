@@ -42,7 +42,7 @@
   line-height: .97;
   letter-spacing: -.063em;
 }
-.section-kicker, .section-space p.section-kicker {
+.section-kicker, .section-space p.section-kicker, .revival-opening p.section-kicker {
   margin-bottom: 20px;
   font-size: 11px;
   line-height: 1.5;
@@ -254,7 +254,7 @@
     --display-medium: clamp(35px, 9vw, 42px);
     --section-space: 62px;
   }
-  .section-kicker, .section-space p.section-kicker { margin-bottom: 17px; font-size: 9px; }
+  .section-kicker, .section-space p.section-kicker, .revival-opening p.section-kicker { margin-bottom: 17px; font-size: 9px; }
   .section-space p { font-size: 15px; }
   .header-inner { height: 72px; }
   .mobile-nav:not([hidden]) { top: 72px; }
