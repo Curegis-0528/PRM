@@ -178,6 +178,20 @@
 .series-hero-folder { min-height: 390px; }
 .series-opening .back-to-vault { margin-bottom: 35px; }
 
+/* The supplied artwork is the leading document, with the folder still holding it. */
+.folder-object-has-artwork .sheet-two { inset: 11% 11% 20%; }
+.folder-object-has-artwork .sheet-one { inset: 2% 8% 21%; overflow: hidden; background: #dce3e8; transform: rotate(-3deg); box-shadow: 0 8px 16px rgba(4, 15, 33, .18); }
+.folder-object-has-artwork .sheet-one img { object-fit: contain; }
+.folder-object-has-artwork .folder-front { inset-block-start: 68%; }
+.series-folder:hover .folder-object-has-artwork .sheet-one,
+.series-folder:focus-visible .folder-object-has-artwork .sheet-one { transform: translateY(-10px) rotate(-4deg); }
+.series-hero-folder-with-artwork { margin: 0; min-width: 0; min-height: 0; padding: 26px 20px 18px; background: transparent; }
+.series-hero-folder .folder-object-featured { width: min(100%, 520px); height: 350px; }
+.folder-object-featured.folder-object-has-artwork .sheet-one { inset: 1% 5% 17%; transform: rotate(-2deg); }
+.folder-object-featured.folder-object-has-artwork .folder-front { inset-block-start: 76%; }
+.series-hero-folder figcaption { max-width: 520px; color: #58677c; font-size: 11px; line-height: 1.5; letter-spacing: .05em; }
+.series-hero-folder:not(.series-hero-folder-with-artwork) figcaption { color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+
 /* Supporting routes. Image planes shrink with the type while preserving the
    established asymmetry and contrast between each page. */
 .partner-opening { min-height: 0; }
@@ -323,6 +337,8 @@
   .written-layout .publication-shelf { min-height: 295px; }
   .telegram-section h2, .series-opening h1 { font-size: var(--display-major); }
   .series-hero-folder { min-height: 300px; }
+  .series-hero-folder-with-artwork { min-height: 0; }
+  .series-hero-folder .folder-object-featured { height: clamp(220px, 65vw, 350px); }
   .partner-opening { min-height: 0; }
   .partner-opening > .page-shell { padding-block: 85px; }
   .partner-opening h1 { font-size: var(--display-major); }
