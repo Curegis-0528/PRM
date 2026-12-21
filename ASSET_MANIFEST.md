@@ -1,14 +1,14 @@
 # PRM website — asset and content manifest
 
-No official image, video, logo, audio or publication file has been supplied in this workspace. Five original abstract visual studies now provide temporary editorial imagery; they are visibly labelled and replaceable. Self-hosted open-source Manrope and Newsreader font packages are installed as a proposed pairing, pending identity review. This manifest describes the minimum handoff to move the prototype toward a publishable site; the quantities in the PRD are creative targets, not launch quotas.
+One PRM Superiority of Prayer event flyer has been supplied as working series artwork. Five original abstract visual studies provide temporary editorial imagery; they are visibly labelled and replaceable. No other official image, video, logo, audio or publication file has been supplied. Self-hosted open-source Manrope and Newsreader font packages are installed as a proposed pairing, pending identity review. This manifest describes the minimum handoff to move the prototype toward a publishable site; the quantities in the PRD are creative targets, not launch quotas.
 
 | Priority | Material | Where used | Required handoff |
 |---|---|---|---|
 | P0 | Official logo/wordmark | Header, footer, social preview | Sanitised SVG and approved light/dark variants; usage guidance and rights. The current `PRM` text is provisional. |
 | P0 | Hero photography | Five Home scenes: The Gathering, The Word, Priesthood, The People, The Mandate | Approved images with desktop and portrait crops, safe text areas, alt text, dimensions, focal points, credit and usage/subject consent. |
 | P0 | Editorial photography | Home Who We Are/Find Your Place/Partnership/Contact, About, summits | Curated real ministry/community/venue images with the same rights and metadata. No stock or fictional people are used. |
-| P0 | Collection artwork | Eight Message Vault folders and detail pages | One approved artwork file and description per exact supplied series title; natural aspect ratio, safe crop and rights. |
-| P0 | Remaining teaching inventory | Messages, Home current panel, collection routes | 54 verified title/order/direct Telegram records are integrated in five series. Supply individual records for Superiority of Prayer, The Believer's Foundation and Wisdom Series; separately confirm current-series designation. Optional minister, dates, summaries, durations and audio should be added only when verified. |
+| P0 | Collection artwork | Eight Message Vault folders and detail pages | The supplied Superiority of Prayer event flyer is used provisionally. Confirm final series artwork and usage rights; supply approved art, natural aspect ratio, safe crop and descriptions for all eight collections. |
+| P0 | Current teaching designation and further metadata | Messages, Home current panel, collection routes | 117 supplied title/order/direct Telegram records are integrated across all eight series; supplied dates are shown for the newest 63. Confirm a current-series designation and whether supplied dates mean teaching or publication dates. Supply optional summaries, durations and audio only when verified. |
 | P0 | Verified venue/contact destinations | Home contact and footer | Confirmed map place ID or coordinates and official email/phone/WhatsApp/social URLs. The official Telegram channel has been supplied and enabled. Do not enable map links until the actual pin is checked. |
 | P0 | Ministry programme rules | Partnership/Foundation School forms | Approved purpose, minimum form fields, intake status, ownership, privacy notice, retention, notification recipient and response wording. |
 | P0 | Future event details | Summit and territorial pages | Only confirmed edition/season dates, theme, venue, schedule, registration window and destination, cancellation policy, participation instructions and approved art. Typical months are not confirmed dates. |
@@ -20,7 +20,7 @@ No official image, video, logo, audio or publication file has been supplied in t
 
 ## Asset record contract
 
-`content/types.ts` defines `ApprovedMedia` with file path, alt text, intrinsic dimensions, focal point, optional credit and `rightsConfirmed: true`. Place only approved public media under `public/`; keep raw masters, consent records, private submissions and credentials outside public assets. Prefer AVIF/WebP derivatives, responsive sizes and lazy loading below the first viewport. Recheck performance with the actual image set.
+`content/types.ts` defines `ApprovedMedia` with file path, alt text, intrinsic dimensions, focal point, optional credit and `rightsConfirmed: true`. The supplied Prayer flyer is separately typed `WorkingMedia` and labelled in its collection view; it must not be mistaken for final approved series art. Keep raw masters, consent records, private submissions and credentials outside public assets. Prefer AVIF/WebP derivatives, responsive sizes and lazy loading below the first viewport. Recheck performance with the actual image set.
 
 ## Temporary visual study record
 

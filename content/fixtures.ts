@@ -4,14 +4,14 @@ import { TELEGRAM_CHANNEL_URL, teachingsForSeries } from "./teaching-catalog";
 
 /** Published collection names and verified teaching links supplied by PRM. */
 export const messageSeries: MessageSeries[] = [
-  { id: "superiority-of-prayer", slug: "superiority-of-prayer", title: "Superiority of Prayer", state: "published", theme: "blue", teachings: [] },
+  { id: "superiority-of-prayer", slug: "superiority-of-prayer", title: "Superiority of Prayer", minister: "Pastor Chuka Ukeni", workingArtwork: { src: "/working-artwork/superiority-of-prayer.jpeg", alt: "Supplied Superiority of Prayer event flyer featuring Pastor Chuka Ukeni; working series artwork under review", width: 1280, height: 720 }, state: "published", theme: "blue", teachings: teachingsForSeries("superiority-of-prayer") },
   { id: "discipleship-manual-series", slug: "discipleship-manual-series", title: "Discipleship Manual Series", state: "published", theme: "sage", teachings: teachingsForSeries("discipleship-manual-series") },
   { id: "purpose-series", slug: "purpose-series", title: "Purpose series", state: "published", theme: "clay", teachings: teachingsForSeries("purpose-series") },
   { id: "financial-freedom-series", slug: "financial-freedom-series", title: "Financial freedom series", state: "published", theme: "gold", teachings: teachingsForSeries("financial-freedom-series") },
-  { id: "the-believers-foundation", slug: "the-believers-foundation", title: "The Believer's Foundation", state: "published", theme: "plum", teachings: [] },
+  { id: "the-believers-foundation", slug: "the-believers-foundation", title: "The Believer's Foundation", state: "published", theme: "plum", teachings: teachingsForSeries("the-believers-foundation") },
   { id: "basic-doctrine-series", slug: "basic-doctrine-series", title: "Basic Doctrine series", state: "published", theme: "slate", teachings: teachingsForSeries("basic-doctrine-series") },
   { id: "priesthood-series", slug: "priesthood-series", title: "Priesthood Series", state: "published", theme: "teal", teachings: teachingsForSeries("priesthood-series") },
-  { id: "wisdom-series", slug: "wisdom-series", title: "Wisdom Series", state: "published", theme: "umber", teachings: [] },
+  { id: "wisdom-series", slug: "wisdom-series", title: "Wisdom Series", state: "published", theme: "umber", teachings: teachingsForSeries("wisdom-series") },
 ];
 
 /** Empty until a consented, approved story is supplied. */

@@ -1,6 +1,14 @@
 # PRM website — consolidated implementation review
 
-**Updated:** 12 December 2026
+**Updated:** 21 December 2026
+
+## Latest Message Vault update
+
+The three previously unpopulated Vault collections now contain 63 supplied teaching records: Superiority of Prayer 22, The Believer's Foundation 34, and Wisdom Series 7. The complete Vault holds 117 teachings across eight collections. Each new record preserves the supplied title, order, date, and direct Telegram post ID. Numeric teaching parts render with Roman numerals while the source titles remain untouched. Prayer alone is attributed to Pastor Chuka Ukeni as supplied.
+
+The supplied 1280 × 720 Superiority of Prayer flyer appears provisionally on its folder and collection page. The detail caption identifies it as working artwork and separates the flyer’s event details from collection information. It is held in `public/working-artwork/`, with a distinct `WorkingMedia` type so it cannot be confused with rights-confirmed `ApprovedMedia`. Final artwork and usage confirmation remain open.
+
+This update changes the central teaching catalog, fixtures and types, teaching title display, Vault folder and detail presentation, two tests, the working JPEG, and project documentation. No event schedule, registration workflow, CMS boundary, or production setting was changed. `npm test` passed 17/17, `npm run typecheck` passed, and `npm run build` generated all eight collection routes. Browser rendering and preview deployment status will be recorded when verified.
 
 **Source of truth:** `PRM_Website_PRD_v1.0.md` v1.0
 **Status:** Full local prototype with the supplied Message Vault catalog integrated. Not a production launch. GitHub `origin` is connected; Vercel connection and a public preview URL require verification. The current changes remain local until pushed.

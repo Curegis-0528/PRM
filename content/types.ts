@@ -11,12 +11,22 @@ export type ApprovedMedia = {
   rightsConfirmed: true;
 };
 
+export type WorkingMedia = {
+  /** Supplied for design review, before final series artwork is approved. */
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+};
+
 export type Teaching = {
   id: string;
   seriesId: string;
   title: string;
   sequence: number;
   state: PublicationState;
+  /** Date supplied with the teaching; no teaching/publication meaning inferred. */
+  datedAt?: string;
   taughtAt?: string;
   publishedAt?: string;
   minister?: string;
@@ -32,7 +42,9 @@ export type MessageSeries = {
   slug: string;
   title: string;
   description?: string;
+  minister?: string;
   artwork?: ApprovedMedia;
+  workingArtwork?: WorkingMedia;
   state: PublicationState;
   teachingStatus?: "ongoing" | "completed";
   featured?: boolean;

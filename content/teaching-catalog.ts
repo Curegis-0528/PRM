@@ -2,8 +2,33 @@ import type { Teaching } from "./types";
 
 export const TELEGRAM_CHANNEL_URL = "https://t.me/pillarsofrighteousness";
 
-/** Titles, order and post IDs supplied by PRM. Unverified metadata stays absent. */
-const suppliedTeachings: Record<string, readonly (readonly [string, number])[]> = {
+/** Titles, order, post IDs and (where supplied) dates supplied by PRM. */
+type SuppliedTeaching = readonly [title: string, messageId: number, datedAt?: string];
+const suppliedTeachings: Record<string, readonly SuppliedTeaching[]> = {
+  "superiority-of-prayer": [
+    ["The Superiority of Prayer 1", 3309, "2026-06-12"],
+    ["The Superiority of Prayer 3", 3381, "2026-06-19"],
+    ["The Superiority of Prayer 4", 3382, "2026-06-20"],
+    ["The Superiority of Prayer 5", 3464, "2026-06-26"],
+    ["The Superiority of Prayer 6", 3465, "2026-06-27"],
+    ["The Relevance of Pain in Prayer", 3475, "2026-07-03"],
+    ["The Relevance of Pain in Prayer 2", 3477, "2026-07-04"],
+    ["The Relevance of Pain in Prayer 3", 3505, "2026-07-10"],
+    ["Influencing Men through Prayer", 3506, "2026-07-11"],
+    ["Fulfilling Your Destiny through Prayer 1", 3561, "2026-07-24"],
+    ["Fulfilling Your Destiny through Prayer 2", 3562, "2026-07-25"],
+    ["Activating the System of Preservation through Prayer 1", 3581, "2026-07-31"],
+    ["Activating the System of Preservation through Prayer 2", 3582, "2026-08-01"],
+    ["Activating the System of Preservation through Prayer 3", 3607, "2026-08-07"],
+    ["Activating the System of Preservation through Prayer 4", 3608, "2026-08-08"],
+    ["Prayers that Move Mountains 1", 3638, "2026-08-14"],
+    ["Prayers that Move Mountains 2", 3639, "2026-08-15"],
+    ["Prayers that Move Mountains 3", 3675, "2026-08-21"],
+    ["Activating the Ministry of Angels through Prayer 1", 3676, "2026-09-04"],
+    ["Activating the Ministry of Angels through Prayer 2", 3677, "2026-09-05"],
+    ["Influencing Creation and Nature through Prayer", 3704, "2026-09-11"],
+    ["Influencing Times and Seasons through Prayer", 3705, "2026-09-12"],
+  ],
   "discipleship-manual-series": [
     ["Introduction to Biblical Discipleship", 2574],
     ["Introduction to Biblical Discipleship 2", 2575],
@@ -68,15 +93,61 @@ const suppliedTeachings: Record<string, readonly (readonly [string, number])[]> 
     ["Understanding Justification", 635],
     ["Understanding Atonement", 645],
   ],
+  "the-believers-foundation": [
+    ["Laying a Good Foundation", 3720, "2026-09-22"],
+    ["Laying a Good Foundation 2", 3721, "2026-09-23"],
+    ["Laying a Good Foundation 3", 3722, "2026-09-24"],
+    ["The Purpose of Foundation", 3723, "2026-09-25"],
+    ["The Purpose of Foundation 2", 3766, "2026-09-26"],
+    ["The Purpose of Foundation 3", 3767, "2026-09-27"],
+    ["Avoiding Foundational Errors", 3768, "2026-09-28"],
+    ["Avoiding Foundational Errors 2", 3769, "2026-09-29"],
+    ["Avoiding Foundational Errors 3", 3770, "2026-09-29"],
+    ["Avoiding Foundational Errors 4", 3771, "2026-09-30"],
+    ["The Imperative of Laying a Righteous Foundation", 3786, "2026-10-01"],
+    ["The Imperative of Laying a Righteous Foundation 2", 3787, "2026-10-02"],
+    ["The Imperative of Laying a Righteous Foundation 3", 3788, "2026-10-03"],
+    ["The Imperative of Laying a Righteous Foundation 4", 3789, "2026-10-04"],
+    ["The Believer’s Foundation – Christ Foundation", 3790, "2026-10-05"],
+    ["The Believer’s Foundation – Christ Foundation 2", 3791, "2026-10-06"],
+    ["The Believer’s Foundation – Christ Foundation 3", 3801, "2026-10-07"],
+    ["The Believer’s Foundation – Christ Foundation 4", 3792, "2026-10-08"],
+    ["The Believer’s Foundation – Christ Foundation 5", 3793, "2026-10-09"],
+    ["The Believer’s Foundation – Christ Foundation 6", 3794, "2026-10-10"],
+    ["The Believer’s Foundation – Christ Foundation 7", 3795, "2026-10-11"],
+    ["The Believer’s Foundation – Christ Foundation 8", 3796, "2026-10-12"],
+    ["The Believer’s Foundation – Christ Foundation 9", 3797, "2026-10-14"],
+    ["The Believer’s Foundation – Christ Foundation 10", 3798, "2026-10-15"],
+    ["The Believer’s Foundation – Christ Foundation 11", 3799, "2026-10-15"],
+    ["The Believer’s Foundation – Christ Foundation 12", 3807, "2026-10-17"],
+    ["The Believer’s Foundation – Christ Foundation 13", 3808, "2026-10-18"],
+    ["The Believer’s Foundation – Christ Foundation 14", 3809, "2026-10-19"],
+    ["The Believer’s Foundation – Christ Foundation 15", 3810, "2026-10-20"],
+    ["The Believer’s Foundation – Christ Foundation 16", 3811, "2026-10-21"],
+    ["The Believer’s Foundation – Christ Foundation 17", 3812, "2026-10-22"],
+    ["The Believer’s Foundation – Christ Foundation 18", 3813, "2026-10-24"],
+    ["The Believer’s Foundation – Christ Foundation 19", 3814, "2026-10-25"],
+    ["The Believer’s Foundation – Christ Foundation 20", 3815, "2026-10-26"],
+  ],
+  "wisdom-series": [
+    ["Get Wisdom", 2024, "2024-09-07"],
+    ["Get Wisdom 2", 2025, "2024-09-08"],
+    ["The Three Types of Wisdom", 2031, "2024-09-14"],
+    ["The Three Types of Wisdom 2", 2036, "2024-09-20"],
+    ["The Qualities of a Wise Man", 2037, "2024-09-21"],
+    ["The Qualities of a Wise Man 2", 2043, "2024-09-27"],
+    ["The Benefits of Wisdom", 2044, "2024-09-28"],
+  ],
 };
 
 export function teachingsForSeries(seriesId: string): Teaching[] {
-  return (suppliedTeachings[seriesId] ?? []).map(([title, messageId], index) => ({
+  return (suppliedTeachings[seriesId] ?? []).map(([title, messageId, datedAt], index) => ({
     id: `${seriesId}-${messageId}`,
     seriesId,
     title,
     sequence: index + 1,
     state: "published",
+    ...(datedAt ? { datedAt } : {}),
     telegramUrl: `${TELEGRAM_CHANNEL_URL}/${messageId}`,
   }));
 }

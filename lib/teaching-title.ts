@@ -7,11 +7,14 @@ const romanDigits: readonly (readonly [number, string])[] = [
 ];
 
 const numberedFamilies: Record<string, RegExp> = {
+  "superiority-of-prayer": /^(?:The Superiority of Prayer|The Relevance of Pain in Prayer|Fulfilling Your Destiny through Prayer|Activating the System of Preservation through Prayer|Prayers that Move Mountains|Activating the Ministry of Angels through Prayer) \d+$/i,
   "discipleship-manual-series": /^(?:Introduction to Biblical Discipleship|The Goals of Discipleship|Principles of Effective Discipleship) \d+$/i,
   "purpose-series": /^Becoming like Christ pt \d+\.?$/i,
   "priesthood-series": /^(?:The Elements of Priesthood|Features of a Stronger Priesthood|The Place of Sacrifice) \d+$/i,
   "financial-freedom-series": /^The Journey to Financial Freedom \d+ - .+ \d+$/i,
+  "the-believers-foundation": /^(?:Laying a Good Foundation|The Purpose of Foundation|Avoiding Foundational Errors|The Imperative of Laying a Righteous Foundation|The Believer’s Foundation – Christ Foundation) \d+$/i,
   "basic-doctrine-series": /^Understanding (?:Redemption|Substitution|Forgiveness) part \d+$/i,
+  "wisdom-series": /^(?:Get Wisdom|The Three Types of Wisdom|The Qualities of a Wise Man) \d+$/i,
 };
 
 function toRoman(value: number): string {

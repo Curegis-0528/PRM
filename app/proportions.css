@@ -23,10 +23,15 @@
 .teaching-list .teaching-sequence { padding-top: 7px; color: var(--blue); font-size: 11px; font-weight: 800; letter-spacing: .12em; }
 .teaching-list .teaching-copy { min-width: 0; }
 .teaching-list .teaching-copy strong { display: block; font-size: clamp(20px, 2vw, 25px); line-height: 1.24; overflow-wrap: anywhere; }
+.teaching-list .teaching-copy time { color: #57667a; font-size: 13px; font-weight: 600; line-height: 1.5; }
 .teaching-list a { display: inline-flex; align-items: center; gap: 13px; margin-top: 7px; white-space: nowrap; text-decoration: none; font-weight: 800; }
 .teaching-list a:hover { color: var(--blue); }
 .teaching-list a span { font-size: 18px; transition: transform .25s ease; }
 .teaching-list a:hover span, .teaching-list a:focus-visible span { transform: translate(3px, -3px); }
+.series-opening-grid > div:first-child > .series-minister { margin-top: 12px; color: var(--blue); font-size: 14px; font-weight: 800; letter-spacing: .02em; }
+.series-hero-artwork { margin: 0; min-width: 0; }
+.series-hero-artwork img { display: block; width: 100%; height: auto; box-shadow: 0 20px 42px rgba(12, 30, 57, .18); }
+.series-hero-artwork figcaption { margin-top: 12px; color: #58677c; font-size: 11px; line-height: 1.5; letter-spacing: .05em; }
 @media (max-width: 700px) {
   .teaching-list li { grid-template-columns: 34px minmax(0, 1fr); gap: 10px; padding-block: 20px; }
   .teaching-list a, .teaching-list .teaching-pending { grid-column: 2; margin-top: 0; }
